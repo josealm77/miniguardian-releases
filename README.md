@@ -42,6 +42,13 @@ Almendarez**, Jayce Automata Research.
   normal commands, shell syntax and full-screen programs (editors, `top`,
   `sudo` prompts) with live output, and checks every line with the prompt
   guard first; `help` lists everything you can use.
+- **Codie tells you when it matters.** A small desktop watcher appears when
+  an AI is caught trying something it may not do or a dangerous approval
+  waits for you; **Why?** shows MiniGuardian's explanation after your
+  password.
+- **Universes for safe experiments.** A copy of your system you can break
+  freely — root inside, nobody outside — with networking that asks you per
+  site, or a lab cable to pentest your own machine.
 - **Light on the machine.** About 0.7 seconds of CPU per idle minute on a
   desktop (from beta-40).
 - **Kernel judge.** An independent copy of the decision engines runs in its
@@ -76,8 +83,10 @@ Almendarez**, Jayce Automata Research.
 Details are in the [developer manual](docs/OPEN-PLUGIN-DEVELOPER-MANUAL.md#10-how-secure-is-it-honestly).
 
 **What it does not do:** MiniGuardian raises the cost of an attack and
-constrains AI tools. It cannot stop an attacker who already has root on the
-machine. The plan for enforcement that can is in
+constrains AI tools. It detects malware already running as root, freezes it,
+blocks its file and lists the steps to remove it, but only while it is still
+running itself: an attacker with root who goes after MiniGuardian first can
+stop it. The plan for enforcement that root cannot reach is in
 [`docs/ROADMAP_COHOST.md`](docs/ROADMAP_COHOST.md).
 
 This repository holds the **signed beta packages** (under
@@ -85,7 +94,7 @@ This repository holds the **signed beta packages** (under
 and Jayce kernel source code is private; reviewers and partners can ask for
 access.
 
-## Install the beta (0.9.1-beta-40)
+## Install the beta (0.9.1-beta-41)
 
 Copy and paste the block for your distro. It downloads the package, the
 checksums, the signature and the public key, verifies them, and installs only
@@ -93,25 +102,25 @@ if everything checks out.
 
 **Ubuntu, Pop!_OS, Debian**
 ```bash
-mkdir -p ~/miniguard-0.9.1-beta-40 && cd ~/miniguard-0.9.1-beta-40
-for f in miniguard_0.9.1-beta-40_amd64.deb SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
-  wget -q https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-40/$f
+mkdir -p ~/miniguard-0.9.1-beta-41 && cd ~/miniguard-0.9.1-beta-41
+for f in miniguard_0.9.1-beta-41_amd64.deb SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
+  wget -q https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-41/$f
 done
 gpg --import JAYCE_RELEASE.asc
 gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing \
-  && sudo apt install ./miniguard_0.9.1-beta-40_amd64.deb
+  && sudo apt install ./miniguard_0.9.1-beta-41_amd64.deb
 ```
 
 <!-- fedora-install-start -->
 **Fedora, RHEL, AlmaLinux, Rocky**
 ```bash
-mkdir -p ~/miniguard-0.9.1-beta-40 && cd ~/miniguard-0.9.1-beta-40
-for f in miniguard-0.9.1-40.x86_64.rpm SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
-  curl -fsSLO https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-40/$f
+mkdir -p ~/miniguard-0.9.1-beta-41 && cd ~/miniguard-0.9.1-beta-41
+for f in miniguard-0.9.1-41.x86_64.rpm SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
+  curl -fsSLO https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-41/$f
 done
 gpg --import JAYCE_RELEASE.asc
 gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing \
-  && sudo dnf install ./miniguard-0.9.1-40.x86_64.rpm
+  && sudo dnf install ./miniguard-0.9.1-41.x86_64.rpm
 ```
 <!-- fedora-install-end -->
 

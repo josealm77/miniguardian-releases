@@ -2,6 +2,22 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-41 — Sat Nov 28 2026
+
+**Codie on your desktop, universes for safe experiments and pentests, and AI sessions that can see and diagnose their own machine.**
+
+- **Meet Codie.** A small pixel-art watcher (`mg-codie`) appears on your desktop when MiniGuardian wants you: purple when an AI is caught trying something it may not do, yellow when a dangerous approval waits for you. **Why?** asks your password and shows MiniGuardian's own explanation in her window; **Dashboard** opens the dashboard. She receives only the alert's kind, colour, count and time until you ask; the details stay in the daemon. A governed AI session can't summon her, read her details or approve anything through her. Tested live on Pop!_OS COSMIC.
+- **Universes: a copy of your system you can break freely.** `universe new <name>` in the TRust terminal (or `sudo mg-universe`) makes a copy-on-write copy of your Linux system where you are root inside and nobody outside: install packages, edit `/etc`, run experiments, and none of it reaches your real files. Your home folder, MiniGuardian's state and keys, other disks, password hashes and SSH host keys are hidden inside. Network is `proxy` (each new site asks you), `off`, `open` or `lab` — a cable to this machine only, for pentesting your own machine with an AI agent inside. Fork, copy files in and out, CPU/memory/disk limits, and a dashboard page (`u`). Nothing runs until you call it up. A universe shares this machine's kernel: it contains programs and mistakes, not kernel exploits. Guide: `UNIVERSES.md`.
+- **AI sessions can see what they are doing.** Five new read-only governed tools, no prompt: `processes` (this session's own processes with command lines, or the machine's top CPU users by name only), `connections` (this session's sockets, or the machine's listening ports without remote addresses), `disk_usage`, `system_info` and `service_logs` (journal lines of one service, with passwords, tokens and keys masked; MiniGuardian's own services are not shown). Every call is logged. 58 governed tools now.
+- **A governed `claude` gets MiniGuardian's tools automatically** through a session-only MCP configuration; your own Claude settings are not changed.
+- **The agent terminal (opt-in).** `sudo mg-cli --agent-terminal claude` lets the AI use the TRust terminal one line at a time: reading lines run at once, anything that writes, runs code or uses the network waits for you, and `sudo` is refused.
+- **The TRust terminal behaves like a real shell:** arrow keys, history, Tab completion and Ctrl-R; job control (Ctrl-Z, `jobs`, `fg`, `bg`, `cmd &`); `cd` and variables carry from line to line; `exit <n>`. Linux command names now always mean the Linux command; TRust's own clashing commands got a `t` prefix.
+- **Kernel lockdown at every boot.** A sealed install now raises Linux's kernel lockdown to `integrity` 90 seconds after each boot, once drivers have loaded (it used to last only until the next reboot).
+- **Fewer false alarms:** a program `seal.sh` just replaced, the polkit password helper and programs in `/usr/libexec` are no longer rooted-malware suspects; systemd holding input devices is no longer a keylogger; a big program (a local AI model) is not a memory scraper for its size alone; program names longer than 15 characters match their allow-list entries; the persistence guard stopped raising 19 false "tamper" issues per check. Six guards that could not see open files from inside the daemon's sandbox see again, from one shared scan per round.
+- **Clearer network alerts:** connection alerts name the program, its scope and the address (IPv6 included), and finished connections say "closed connection".
+- **Fixes for governed sessions:** the session's MCP configuration belongs to you (an AI tool could not read it), `rust-analyzer` and other tools in `~/.cargo/bin` and `~/.local/bin` are found, and `sudo mg-supply audit` checks your projects with your own toolchain and cache.
+- **Not tested live in this beta:** Codie on desktops other than COSMIC, the dashboard's universe stop keys, installing universes from the packages (they were verified on a sealed source install, 28 of 28 checks), and the red-team campaign since beta-40.
+
 ## 0.9.1-beta-40 — Sat Nov 21 2026
 
 **About 80% less CPU when idle, a TRust terminal that works like your normal shell, and IPv6 attackers blocked like IPv4 ones.**

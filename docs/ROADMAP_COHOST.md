@@ -21,14 +21,15 @@ layer is. The kernel therefore allows no hardware entropy in its internal
 state. It may read the environment (timers, sensors) as input, but the same
 inputs must always produce the same outputs.
 
-## Where things stand (September 2026)
+## Where things stand (November 2026)
 
 | Piece | State |
 |---|---|
 | MiniGuardian daemon (Linux, sidecar) | Shipped as a beta. Host detection, AI containment through `mg-cli` (Landlock, default-deny network, human approval), sealed install, sentinel, audit chain. |
 | Jayce kernel engines inside the daemon | Running. The daemon executes the canonical kernel engine sources at 1 kHz; the status TUI shows them live (`kernel_port`). |
 | Jayce kernel, bare metal | Boots in QEMU and emits signed-lineage telemetry over serial. Multi-architecture core. |
-| Judge / enforcer agreement | Implemented. The daemon compares its engines' lineage with the running kernel's and latches paranoid mode on silence or mismatch. Off by default (needs KVM under the shipped service). |
+| Judge / enforcer agreement | Implemented and on in the packages. The daemon compares its engines' lineage with the running kernel's and latches paranoid mode on silence or mismatch. |
+| Rooted malware: detect, freeze, removal plan | Built (beta-37 on), not in the original plan. Malware already running as root is detected, frozen, its file refused at every later start, and `mg-explain` lists the steps to remove it (MiniGuardian runs none of them). This works while MiniGuardian is still running: a root attacker who disables it first is not stopped, which is what this roadmap is for. |
 | Container "cohost" deploy (`deploy.sh --mode=cohost`) | Exists. Runs the daemon in a Docker container watching the host. **This does not resist host root** and is not the cohost mode this roadmap describes. |
 | Jayce kernel hosting Linux as a guest | **Not built.** No hardware virtualization (VT-x/SVM, EPT) yet. The personality loader hands control to the personality instead of staying underneath it. |
 

@@ -41,7 +41,7 @@ locks down anything it can't prove safe, and keeps AI agents inside their box.
   *thinking* honest, not just its actions.
 
 ## Tools & governance
-- **52 tools**: 19 read-only (auto-run), 33 that write/exec/delete/mutate/network/ingest
+- **58 tools**: 24 read-only (auto-run), the opt-in agent terminal (checks each line), 33 that write/exec/delete/mutate/network/ingest
   (need **human approval**).
 - Every call passes 5 gates: validation → proof check → capability → **human
   gate** → audit log.

@@ -1203,6 +1203,53 @@ AI defaults, never looser ones. To add a tool, add an adapter entry in
 The daemon-side tools an AI can call through the approval gate are a separate
 list: see the [Governed Tools Reference](GOVERNED_TOOLS_REFERENCE.md).
 
+## 14a. Agent terminal
+
+Governed agents can use the TRust terminal through one tool, `terminal` (one
+line at a time, output returned). It is **off until you switch it on**:
+
+```bash
+sudo mg-cli --agent-terminal claude        # every agent of this governed session (simplest)
+sudo mg-op agent-terminal on <agent-id>    # an agent calling the daemon's tools (off / list too)
+```
+
+A governed `claude` is handed MiniGuardian's tools automatically (a session-only
+MCP config, `--mcp-config … --strict-mcp-config`, removed when the session ends; your
+own Claude settings are not edited and your other MCP servers stay off inside the
+session). The tool appears to Claude as `mcp__miniguard__terminal`.
+
+The `<agent-id>` is the one the agent's first refused line shows ("agent terminal is
+off for <agent-id> …"). Agents reaching the daemon through the shared broker are
+known per user (`mcp-broker:uid:<uid>`), so they share one switch and one terminal
+folder; give an agent its own with `mg-cli --agent-terminal`.
+
+Every line is examined before anything runs. Lines that only read run at once;
+lines that write, run code, use the network or read a secret wait for you on the
+dashboard's approvals page (`t`) and the pop-up, with the usual colours; `sudo`,
+password changes and the commands only a person may use are refused and never
+queued. Lines run as you, never as root, with no input, at most 10 minutes, and
+each agent keeps its own folder, variables and venv between its lines. Every
+line is in the audit chain (`forensic` in the terminal shows them). Full rules:
+`GOVERNED_TOOLS_REFERENCE.md`, "Agent terminal".
+
+## 14b. Codie (desktop watcher) and AI sessions
+
+Codie (`mg-codie`) shows a purple alert when an AI is caught trying something
+it may not do (a violation, gate bypass or covert-channel attempt). What she
+receives before the password is only the alert's kind, colour, count, time and
+an opaque id; the details stay in the daemon's memory and come out only through
+"Why?" (`pkexec miniguard-status --codie-explain <id>`, root, over the operator
+socket). A governed AI session can't read the details (no operator socket) and
+can't approve or change anything through her (she has no such buttons). Her
+hand-over socket (`$XDG_RUNTIME_DIR/miniguard-codie.sock`) is masked in governed
+sessions when it exists, and both ends check that the other side is the
+`mg-codie` program itself (peer credentials + `/proc/<pid>/exe`): a squatter is
+replaced and a forged sender is ignored. Anything running as you can still
+draw a window that looks like her, which is why she shows nothing detailed
+before the password and never asks for one. A dangerous (red) approval waiting for you also
+raises a yellow Codie; `mg-cli` sessions report it with the root-only operator
+verb `codie raise waiting`.
+
 ## 15. See Also
 
 - Internal design documents (not published; reviewers and partners can ask

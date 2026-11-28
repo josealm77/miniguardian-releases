@@ -38,6 +38,14 @@ Names that were a second spelling of an existing command now say which one to us
 `kernel …`, `metrics` → `telemetry`, `project` / `inspect` → `workspace`, `trust-status` → `sudo mg-explain`,
 `cognitive` → `ada` / `curiosity`, `bubble` → `illusion`, `audit` → `forensic` / `report`, `trace` → `why`.
 
+## AI agents in the terminal
+
+Governed AI agents can send terminal lines too, through the `terminal` tool, once you
+switch it on (`sudo mg-op agent-terminal on <agent>` or `sudo mg-cli --agent-terminal …`).
+Read-only lines run, changes wait for your approval on the dashboard (`t`), and `sudo`
+and the person-only commands (`twrite`, `append`, `edit`, `undo`, `alias`, `history`,
+`playbook`, `approve`) are refused. See `GOVERNED_TOOLS_REFERENCE.md`, "Agent terminal".
+
 ## 📌 Table of Contents
 1. [MiniGuardian Local Security & Forensics](#1-miniguardian-local-security--forensics)
 2. [Microkernel & Engine Commands](#2-microkernel--engine-commands)

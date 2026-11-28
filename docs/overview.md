@@ -1,7 +1,7 @@
 # MiniGuardian — Overview
 
 *Status as of 2026-09-19, re-checked against the source 2026-09-26,
-2026-11-13 (beta-31), 2026-11-19 (beta-37), 2026-11-20 (beta-38, beta-39) and 2026-11-21 (beta-40). The
+2026-11-13 (beta-31), 2026-11-19 (beta-37), 2026-11-20 (beta-38, beta-39), 2026-11-21 (beta-40) and 2026-11-28 (beta-41). The
 2026-09-19 evidence is in an internal claims-audit report (not published;
 reviewers can ask for it). Numbers carry
 the date they were measured.*
@@ -35,7 +35,9 @@ the kernel can also run on its own in QEMU.
 | `mg-cli` governor | Runs an AI tool under Landlock: file sandbox plus **default-deny TCP** (kernel 6.7+), a proof-checked action gate, a fake-response layer for escape attempts, a dependency check before launch, and (under sudo, CLI tools) no access to the desktop: X server, session D-Bus and Wayland sockets are hidden so the agent cannot fake pointer or keyboard input | Implemented (desktop isolation added 2026-09-26) |
 | Human approval | Queued actions (tool calls, unregistered tools, risky file actions) raise a desktop pop-up with **Approve**, **Deny** and **Review**; approving a session's file action asks for your password (pkexec), and the TUI's approvals page decides the same queue. From beta-31 a pop-up whose item was already decided asks no password | Implemented, in daily use |
 | Dangerous approvals | Destructive commands, hidden code, credentials, persistence, root/sandbox escape and remote control are red, list their reasons, and are approved only by typing the item's name; no group, window or rule approves them | Implemented (beta-32) |
-| Governed tools | 52 built-in tools; reading is automatic, writing, running, deleting, network and memory ingest wait for human approval | Implemented; all 52 tested end to end from beta-40 (network, desktop and push parts run outside a governed session) |
+| Governed tools | 58 built-in tools; reading is automatic, writing, running, deleting, network and memory ingest wait for human approval | Implemented; all tested end to end (network, desktop and push parts run outside a governed session). From beta-41 five read-only diagnostic tools (processes, connections, disk_usage, system_info, service_logs) and the opt-in agent terminal |
+| Universes | Copy-on-write contained copies of the system (root inside, nobody outside) with proxy/off/open/lab networking, started on demand | Implemented (beta-41); 28/28 live checks on a sealed source install; shares the host kernel, so it contains programs, not kernel exploits |
+| Codie | Desktop watcher for AI-violation alerts and waiting dangerous approvals; Why? shows the daemon's explanation after a password | Implemented (beta-41); tested live on COSMIC only |
 | Content scanners | Prompt-injection guard, memory-poisoning scanner, tool-call gate, exposed on a read-only local socket | Implemented (see limits) |
 | Identity firewall | UID-scoped UDP policy for the governed account | Implemented, **off by default** (shadow mode first) |
 | AI envelope (tagging, per-tool egress, GUI exec interception) | Detects AI tools and tags them | **Detection only**; the enforcement parts are planned |

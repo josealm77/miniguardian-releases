@@ -246,7 +246,7 @@ whose literal *or symlink-resolved* form is sensitive — shell rc files, `.ssh`
 `/root`, `/run`, MiniGuardian's own state, and similar. Deletes and moves are
 only ever approved by an explicit rule.
 
-## Complete Tool List (52 Tools)
+## Complete Tool List (53 Tools)
 
 > **Ported from the Jayce SDK.** The TRust Smart Terminal was vendored from the SDK's
 > `trust_core` into the `trust_terminal` crate, and the governed-tool layer was
@@ -259,9 +259,9 @@ only ever approved by an explicit rule.
 > plain substring replacement, `structured_insert` replaced an unparseable JSON file
 > with `{}`, `governed_run` claimed network/CPU/file isolation it never set up, and
 > `governed_fs_action` deleted every empty file in a folder as "unused assets";
-> `safe_replace` duplicates `doc_regex_replace`. The 52 tools below are what this
-> build offers (19 read-only, 33 approval-gated; counted from the registry
-> 2026-11-13).
+> `safe_replace` duplicates `doc_regex_replace`. The 53 tools below are what this
+> build offers (19 read-only, 33 approval-gated, and `terminal`, which is
+> decided per line; counted from the registry 2026-11-26).
 
 ### Read-Only Tools (18) — Auto-approve, still audited
 
@@ -300,6 +300,47 @@ only ever approved by an explicit rule.
 | `delete_file` | Delete a file | `path` (required) |
 | `git_commit` | Stage all changes and create a git commit | `path` (required), `message` (required) |
 | `screenshot` | Capture a screenshot to a file | `output` (required) |
+
+### Agent terminal (1) — decided per line
+
+| Tool | Description | Parameters |
+|------|-------------|------------|
+| `terminal` | Run one TRust terminal line: bash syntax or a TRust command (`scaffold`, `build`, `ttest`, `dep`, `diagnose` …) | `line` (required), `cwd` (optional) |
+
+**Off until the person switches it on:** for a whole governed session
+`sudo mg-cli --agent-terminal …`, or for an agent calling the daemon's tools
+`sudo mg-op agent-terminal on <agent-id>` (and `off`, `list`); the id is the one its
+first refused line names (broker agents are per user: `mcp-broker:uid:<uid>`, one
+switch and one terminal folder for all of that user's broker agents).
+An agent cannot switch it. Every line is examined first (prompt guard, AI
+containment, then a plain-rules line classifier) and goes one of three ways:
+
+- **read-only** — runs at once: `ls`, `cat`, `head`/`tail` (no follow), `grep`, `wc`,
+  `stat`, `git status|log|diff|show` (no `--output`/`--ext-diff`), and TRust's own
+  read commands (`dev-list`, `peace`, `sec`, `tcode lint`, `trace <name>` …); only
+  with no newline, no redirection, no `$`, globs, braces, `~` or backslashes, and no
+  secret path (the agent's folder included). A read-only line must also stay **inside the session's
+  workspace** (its folder and every path it names, symlinks followed, no `..`);
+  agents start there. With no workspace known (agents calling the daemon directly),
+  every line waits for approval.
+- **needs approval** — queued as a `call` on the dashboard's `t` page and the pop-up,
+  coloured like `run_command` (red items need their name typed): anything that
+  writes, runs code, uses the network, reads a secret (`~/.ssh`, `.env`, keyrings,
+  browser profiles, `env`/`printenv`), or is not understood.
+- **refused, never queued** — `sudo`, `pkexec`, `doas` anywhere in the line, `su`,
+  `passwd`, `approve`, and the person-only commands (`twrite`, `append`, `edit`,
+  `undo`, `alias`, `unalias`, `history`, `playbook`).
+
+Lines run as the person's user and never as root (a line is refused when there is
+no person identity), with no input (nothing can wait for a password), at most 600 s
+(read-only lines 20 s), keeping 1 MiB of output. Read-only lines run with fixed
+program paths and none of the agent's carried state. Every line first passes the
+prompt guard and AI containment, and queued lines are coloured like `run_command`
+(never auto-approved). Each agent's `cd`, variables,
+exports and venv carry to its next line; agents never share them, and nothing
+reaches the host process. Every line is recorded in the audit chain (read-only
+Allow, needs approval Escalate, refused Block). In the AI Constitution it sits
+with `run_command`.
 
 ### Execute Tools (5) — Require human approval
 
@@ -531,7 +572,7 @@ Architecture: `MCP client ──STDIO(MCP JSON-RPC)──> mg-mcp-bridge ──A
 
 ## Files
 
-- `trust_terminal/src/terminal/smart_terminal/tool_system.rs` — ToolRegistry core, missions, audit; the 52 tools are defined there, in `expanded_tools.rs` and in `action_tools.rs`
+- `trust_terminal/src/terminal/smart_terminal/tool_system.rs` — ToolRegistry core, missions, audit; the 53 tools are defined there, in `expanded_tools.rs` and in `action_tools.rs`
 - `miniguard/src/bin/mg_trust_tool.rs` — CLI access to the tool system via daemon socket
 - `miniguard/src/bin/mg_mcp_bridge.rs` — MCP bridge for any MCP-capable client
 - `miniguard/src/approval_prompt.rs` + `scripts/mg-approval-prompt.sh` — desktop Review pop-up
