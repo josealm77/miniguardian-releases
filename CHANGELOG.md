@@ -2,6 +2,15 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-42 — Sun Nov 29 2026
+
+**A fix for governed AI in game and GUI projects, plus fewer false alarms.**
+
+- **Governed AI sessions start again in Rust GUI and game projects.** Before an AI tool enters a Rust project, MiniGuardian's supply check audits every dependency offline. Projects using toolkits such as eframe, wgpu or winit list crates for other operating systems (for example macOS-only `objc2-metal`) that are never downloaded on Linux, so the check failed and `mg-cli` refused to start. It now audits every platform as before when the sources are present; when other platforms' crates were never downloaded, it audits what can actually build on this machine and says so. `mg-supply audit <dir> --fetch` (now shown in the help) audits every platform online.
+- **Fewer false alarms.** A loopback connection with no owning socket (a closed one) is no longer reported as root; a program the seal replaced while you still had it open (such as the TRust terminal) is recognised instead of flagged.
+- **The daemon no longer stops while saving a large attack memory** (it briefly needed twice the memory it is allowed).
+- **Builds into `target-cpu/`, `target_dev/` and similar folders** no longer count as protected-folder writes. A folder is skipped only with cargo's own `CACHEDIR.TAG` marker or a `Cargo.toml` beside it, so ransomware cannot hide behind the name.
+
 ## 0.9.1-beta-41 — Sat Nov 28 2026
 
 **Codie on your desktop, universes for safe experiments and pentests, and AI sessions that can see and diagnose their own machine.**
