@@ -2,6 +2,36 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-43 — Sun Nov 29 2026
+
+**Decoys that are unique to every machine.**
+
+- **Each install now has its own decoy world.** When MiniGuardian blocks a dangerous AI command, it answers with decoys instead of running it. Those decoys used to be the same on every install, so anyone who saw one could recognise them anywhere. They are now generated from a secret created on each machine the first time the daemon starts, so no two installs look alike.
+- **The decoys stay consistent on your machine.** Asking the same blocked thing twice gets the same answer, and a decoy file matches what the decoy commands show for it, so there are no contradictions to give the decoys away.
+- **The rooted-malware check knows this machine's decoys**, so a process caught holding decoy material is still flagged.
+
+**Continuity engine (2026-12-02, lab — off by default).** The following is a
+separate, opt-in line of work in this beta. It is **observation only** unless
+the operator explicitly enables it; it never kills, freezes, quarantines or
+approves anything by itself.
+
+- **A read-only integrity record for governed AI sessions.** MiniGuardian can
+  now keep a bounded, tamper-evident record of each governed session's
+  containment state and show it in the forensic report, without feeding it to
+  any enforcement decision. It is off by default.
+- **Non-sudo governed sessions are covered too.** Sessions started without
+  administrator rights now produce the same record: the daemon verifies the
+  launching process itself before writing anything, so a session's own claims
+  are never trusted.
+- **An opt-in "live" path for visible alarms.** When turned on, a broken
+  integrity record raises a visible alarm and a real operator approval request
+  instead of an automatic action. Each incident is alarmed once, and nothing
+  is alarmed while the system is still starting up. Turning the switch off is
+  a complete rollback — no reinstall or restart needed.
+- **Safer installs.** The installer now checks, before stopping or replacing
+  anything, that the parts it is about to put in place agree with each other.
+  If they would not, it aborts with a clear explanation and changes nothing.
+
 ## 0.9.1-beta-42 — Sun Nov 29 2026
 
 **A fix for governed AI in game and GUI projects, plus fewer false alarms.**
