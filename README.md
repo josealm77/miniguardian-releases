@@ -30,6 +30,14 @@ Almendarez**, Jayce Automata Research.
   hidden code, your credentials and anything that would run again after a
   restart are shown in red with the reason, and are approved only by typing
   the item's name.
+- **A sealed logbook of every AI session** *(new in beta-44, opt-in)*. The
+  continuity engine records what each governed session is allowed to do and
+  every change to it, in a signed chain that shows any edit, gap or rollback.
+  A session may give up powers freely; when it gains one (for example access
+  to your credentials) MiniGuardian asks you first, shows how the session got
+  there and what saying yes would unlock, and raises an alarm if anything
+  ever got past without a lawful or approved step. It informs and asks; it
+  never kills or blocks on its own.
 - **Your machines watch each other.** `sudo mg-fleet` puts your machines in
   one fleet; each sends a signed heartbeat, and a machine that goes silent or
   changes is flagged when two others agree. No machine acts on another.
