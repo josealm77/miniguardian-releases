@@ -2,6 +2,21 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-44 — Thu Dec 03 2026
+
+**Continuity engine: ask before a session keeps new power (opt-in, off by default).**
+
+- **MiniGuardian asks you first.** When enforcement is turned on and a governed AI session gains a power it did not launch with (for example access to credentials), MiniGuardian opens one approval request: a desktop pop-up, a row in the TUI approvals list, and a line in `mg-explain`. Only that session waits; nothing is killed or frozen.
+- **You see what you are approving.** Each session shows its history (how it looked at launch and now), and each request says what approving would let the session reach without asking again.
+- **A self-check alarm.** If a session ever reached a state through a move that was neither lawful nor approved, MiniGuardian raises an alarm. It never acts on it by itself.
+- **A stronger, bounded store.** The continuity record's signed index now covers every field, its file names are checked, and its side files are size-limited before reading. Existing records are re-signed once on upgrade. These came from a review of the engine; an independent outside review is still planned.
+
+**Fixes**
+
+- Desktop pop-ups raised by the daemon's main loop (approval requests, reviews, migration and notifications) never appeared. They now do.
+- Each restart left part of the daemon in its strictest sandbox for the rest of its run, and showed a false red "under attack" alert while it was still starting up. Both fixed; real problems still raise the alert.
+- The clipboard guard no longer raises a false alarm on the linker during builds.
+
 ## 0.9.1-beta-43 — Sun Nov 29 2026
 
 **Decoys that are unique to every machine.**

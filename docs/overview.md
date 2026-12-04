@@ -1,7 +1,7 @@
 # MiniGuardian — Overview
 
 *Status as of 2026-09-19, re-checked against the source 2026-09-26,
-2026-11-13 (beta-31), 2026-11-19 (beta-37), 2026-11-20 (beta-38, beta-39), 2026-11-21 (beta-40), 2026-11-28 (beta-41) and 2026-11-29 (beta-42, beta-43). The
+2026-11-13 (beta-31), 2026-11-19 (beta-37), 2026-11-20 (beta-38, beta-39), 2026-11-21 (beta-40), 2026-11-28 (beta-41) and 2026-11-29 (beta-42, beta-43) and 2026-12-03 (beta-44). The
 2026-09-19 evidence is in an internal claims-audit report (not published;
 reviewers can ask for it). Numbers carry
 the date they were measured.*
