@@ -71,7 +71,14 @@ get it with the next package.
 sudo mg-op browser-policies show            # allowed extensions, files written
 sudo mg-op browser-policies allow <id>      # allow one more extension
 sudo mg-op browser-policies remove          # take the policies off
+sudo mg-op browser-policies guard off       # Browser Guard out of every browser,
+                                            # other hardening stays (on: guard on)
 ```
+
+`guard off` removes Browser Guard from Firefox, Chrome, Chromium and Brave
+and keeps it from being reinstalled, while Safe Browsing, the extension
+lock and the DNS setting stay. The machine-wide threat block and the
+download scan keep working. `guard on` puts it back, pinned.
 
 The policies:
 

@@ -2085,7 +2085,7 @@ later; each names the release it shipped in.
   what would have been blocked is recorded. Without a licence it does nothing.
 - **Web protection and Browser Guard** (`threat_feeds.rs`, `browser_guard.rs`,
   `browser_policies.rs`, `download_guard.rs`, `remote_control.rs`, Browser Guard
-  0.10.4; *beta-45*) — daily threat lists block malware and botnet domains for
+  0.10.5; *beta-45*) — daily threat lists block malware and botnet domains for
   every program; in the browser, Browser Guard (installed and pinned by policy
   in Firefox, Chrome, Chromium and Brave) also refuses anonymizers, embargoed
   countries, program and script-injection requests and, when switched on,
