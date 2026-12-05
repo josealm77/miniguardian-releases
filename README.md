@@ -30,6 +30,16 @@ Almendarez**, Jayce Automata Research.
   hidden code, your credentials and anything that would run again after a
   restart are shown in red with the reason, and are approved only by typing
   the item's name.
+- **Web protection in every browser** *(new in beta-45)*. Browser Guard
+  installs itself in Firefox, Chrome, Chromium and Brave, pinned to the
+  toolbar. Malware, phishing, botnet and anonymizer sites are refused
+  (malware and botnet sites for every program, not only browsers), program
+  downloads wait for your approval, downloaded files are scanned for known
+  viruses including inside zip and rar, and a page that tries to send your
+  card number, Social Security number, source code or wallet phrase to
+  another site has to ask you first. Saved passwords and sign-in work as
+  before. Adult-site blocking and a stricter data mode are there if you
+  want them. See [Web protection](docs/WEB-PROTECTION.md).
 - **A sealed logbook of every AI session** *(new in beta-44, opt-in)*. The
   continuity engine records what each governed session is allowed to do and
   every change to it, in a signed chain that shows any edit, gap or rollback.
@@ -102,7 +112,7 @@ This repository holds the **signed beta packages** (under
 and Jayce kernel source code is private; reviewers and partners can ask for
 access.
 
-## Install the beta (0.9.1-beta-44)
+## Install the beta (0.9.1-beta-45)
 
 Copy and paste the block for your distro. It downloads the package, the
 checksums, the signature and the public key, verifies them, and installs only
@@ -110,25 +120,25 @@ if everything checks out.
 
 **Ubuntu, Pop!_OS, Debian**
 ```bash
-mkdir -p ~/miniguard-0.9.1-beta-44 && cd ~/miniguard-0.9.1-beta-44
-for f in miniguard_0.9.1-beta-44_amd64.deb SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
-  wget -q https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-44/$f
+mkdir -p ~/miniguard-0.9.1-beta-45 && cd ~/miniguard-0.9.1-beta-45
+for f in miniguard_0.9.1-beta-45_amd64.deb SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
+  wget -q https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-45/$f
 done
 gpg --import JAYCE_RELEASE.asc
 gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing \
-  && sudo apt install ./miniguard_0.9.1-beta-44_amd64.deb
+  && sudo apt install ./miniguard_0.9.1-beta-45_amd64.deb
 ```
 
 <!-- fedora-install-start -->
 **Fedora, RHEL, AlmaLinux, Rocky**
 ```bash
-mkdir -p ~/miniguard-0.9.1-beta-44 && cd ~/miniguard-0.9.1-beta-44
-for f in miniguard-0.9.1-44.x86_64.rpm SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
-  curl -fsSLO https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-44/$f
+mkdir -p ~/miniguard-0.9.1-beta-45 && cd ~/miniguard-0.9.1-beta-45
+for f in miniguard-0.9.1-45.x86_64.rpm SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
+  curl -fsSLO https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-45/$f
 done
 gpg --import JAYCE_RELEASE.asc
 gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing \
-  && sudo dnf install ./miniguard-0.9.1-44.x86_64.rpm
+  && sudo dnf install ./miniguard-0.9.1-45.x86_64.rpm
 ```
 <!-- fedora-install-end -->
 
@@ -227,7 +237,7 @@ sudo systemctl daemon-reload
 - [Commands manual](docs/TRUST_COMMAND_MANUAL.md): `mg-explain`, `mg-op`, `mg-fleet`, `mg-pentest` and the TRust terminal
 - [AI Containment Manual](docs/AI_CONTAINMENT_MANUAL.md), [Governed Tools Reference](docs/GOVERNED_TOOLS_REFERENCE.md)
 - [Security Features Catalog](docs/SECURITY_FEATURES_CATALOG.md)
-- [Host supply-chain scan](docs/HOST-SUPPLY-SCAN.md), [Leak guard](docs/LEAK-GUARD.md), [Secure updates](docs/SECURE_UPDATES_GUIDE.md)
+- [Web protection](docs/WEB-PROTECTION.md), [Host supply-chain scan](docs/HOST-SUPPLY-SCAN.md), [Leak guard](docs/LEAK-GUARD.md), [Secure updates](docs/SECURE_UPDATES_GUIDE.md)
 - [Open Plugin Developer Manual](docs/OPEN-PLUGIN-DEVELOPER-MANUAL.md), [Plugin Quickstart](docs/PLUGIN-QUICKSTART.md)
 - [Explain a failure (`mg-why`)](docs/EXPLAIN-A-FAILURE.md), [Write a language file](docs/WRITE-A-LANGUAGE-FILE.md)
 - [Apodeixis language guide](docs/APODEIXIS_LANGUAGE_GUIDE.md), [Jayce 1 kHz tick whitepaper](docs/JAYCE_1000HZ_TICK_WHITEPAPER.md)

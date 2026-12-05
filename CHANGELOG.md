@@ -2,6 +2,17 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-45 — Fri Dec 04 2026
+
+**Web protection: Browser Guard in your browsers, plus threat lists for the whole machine.**
+
+- **Browser Guard installs itself.** After installing this beta and restarting your browser, Browser Guard appears in Firefox (signed by Mozilla) and in Chrome, Chromium and Brave, pinned to the toolbar and active in private windows. Chrome keeps it up to date by itself.
+- **Bad sites are refused.** Known malware, phishing, botnet and anonymizer sites, and sites in embargoed countries, are blocked in the browser. Malware and botnet addresses are also blocked for every other program on the machine. The lists update daily.
+- **Dangerous downloads stop.** Program files a page tries to fetch are blocked, programs you download are held until you approve them, and downloaded files are scanned for known viruses, including inside zip and rar archives.
+- **Your data stays put.** If a page tries to send a card number, Social Security number, source code or a wallet recovery phrase to another site, Browser Guard asks you first. Saved passwords and normal sign-in work as before. Wallet secrets typed by a script, or while someone is remotely controlling the computer, are always refused.
+- **Optional, off by default:** strict data mode asks about any card number, SSN or source code leaving a page, even ones you did not type (`sudo mg-browser-policies strict on`); adult-site blocking (`sudo mg-browser-policies adult on`).
+- **Browser hardening.** Safe Browsing is locked on, remote debugging is off, and the browsers' own encrypted DNS is turned off so MiniGuardian can see and block bad addresses. Extensions you already have keep working; new ones are blocked unless you allow them (`sudo mg-browser-policies allow <extension id>`).
+
 ## 0.9.1-beta-44 — Thu Dec 03 2026
 
 **Continuity engine: ask before a session keeps new power (opt-in, off by default).**

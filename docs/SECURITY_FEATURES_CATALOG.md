@@ -40,7 +40,7 @@
 25. [How It All Interlocks](#25-how-it-all-interlocks)
 26. [The Biggest Illusion: Self-Disguise & Probe-Feed](#26-the-biggest-illusion-self-disguise--probe-feed)
 27. [The Alien Bridge: Foreign-Sensor Ingestion](#27-the-alien-bridge-foreign-sensor-ingestion)
-28. [Added in Beta-26 to Beta-31](#28-added-in-beta-26-to-beta-31)
+28. [Added in Beta-26 to Beta-45](#28-added-in-beta-26-to-beta-45)
 
 ---
 
@@ -231,7 +231,25 @@ WebsocketGuard, ConnectionGuard`.
 ### 3.5 Browser & web-threat surface
 - **`formjacking_detector.rs`** — form-scraping / payment-skimmer detection.
 - **`cryptojack_detector.rs`** — in-browser coin-mining detection.
-- **`download_guard.rs`** — suspicious-download vetoing.
+- **`download_guard.rs`** — suspicious-download vetoing; content scan (EICAR,
+  known-malware SHA-256, nested zip, rar stored entries), held even from a
+  trusted browser.
+- **`browser_guard.rs` + Browser Guard extensions** (`integrations/browser-guard`
+  Firefox, `integrations/browser-guard-chrome` Chrome/Chromium/Brave) — the
+  daemon side hands each extension the web policy over native messaging:
+  listed domains (threat, bypass, built-in anonymizers, optional adult),
+  strict-data and adult switches, remote-control state. See §28 (beta-45) and
+  `WEB-PROTECTION.md`.
+- **`threat_feeds.rs`** (`mg-feeds`, `miniguard-feeds.timer`) — daily HaGeZi,
+  Feodo and Tor lists; listed or embargoed domains block their answer
+  addresses for 10 minutes machine-wide.
+- **`browser_policies.rs`** (`mg-browser-policies`) — enterprise policies:
+  force-install and pin Browser Guard, Safe Browsing locked, remote debugging
+  and browser DoH off, unknown extensions blocked.
+- **`browser_paths.rs`** — one list of Firefox profile locations (classic,
+  `~/.config/mozilla`, Flatpak, Snap) shared by every browser guard.
+- **`remote_control.rs`** — remote-desktop / virtual-input detection used by
+  the wallet rule.
 - **`service_worker_guard.rs` / `websocket_guard.rs` / `webusb_guard.rs` /
   `dns_rebind_guard.rs`** — web-API abuse surfaces; `USB_SAFE_PREFIXES` allowlist
   for legitimately-HID-holding whitelisted daemons.
@@ -1960,7 +1978,7 @@ between the unpredictable real world and the provable infrastructure (§8, §14)
 
 ---
 
-## 28. Added in Beta-26 to Beta-37
+## 28. Added in Beta-26 to Beta-45
 
 Sections 1–27 were swept from the source in October 2026. These features came
 later; each names the release it shipped in.
@@ -2065,6 +2083,19 @@ later; each names the release it shipped in.
   or one command) may reach only the named targets and their AI model's API;
   eBPF refuses everything else, every other protection still applies, and
   what would have been blocked is recorded. Without a licence it does nothing.
+- **Web protection and Browser Guard** (`threat_feeds.rs`, `browser_guard.rs`,
+  `browser_policies.rs`, `download_guard.rs`, `remote_control.rs`, Browser Guard
+  0.10.4; *beta-45*) — daily threat lists block malware and botnet domains for
+  every program; in the browser, Browser Guard (installed and pinned by policy
+  in Firefox, Chrome, Chromium and Brave) also refuses anonymizers, embargoed
+  countries, program and script-injection requests and, when switched on,
+  adult sites. Program downloads are held for approval and downloaded files
+  are scanned (EICAR, malware hashes, zip and rar). An information-flow rule
+  asks before card numbers, SSNs, source code or wallet secrets leave a page
+  for another site; wallet secrets typed by a script or during remote control
+  are refused. Saved passwords and sign-in are untouched. Passes the Zscaler
+  Internet Threat Exposure check in Chrome; see `WEB-PROTECTION.md` for the
+  two Firefox status-only tests and other limits.
 
 ---
 
