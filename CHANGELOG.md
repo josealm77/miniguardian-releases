@@ -2,6 +2,14 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-46 — Mon Dec 07 2026
+
+**Safer installs, a watchdog, and a clearer card question.**
+
+- **Installs can't leave you unprotected.** If installing or upgrading MiniGuardian fails partway, protection is restored by itself: files sealed again and services restarted. A machine already set up from a source build is left untouched (to replace it with the package on purpose: `sudo touch /etc/miniguard/allow-package-takeover`, then install again).
+- **New watchdog.** Every two minutes it checks that MiniGuardian is running. If both the daemon and the sentinel are stopped, you get one alert in the system log and in open terminals (`journalctl -t mg-watchdog`). It never restarts something you stopped on purpose.
+- **Clearer card question (Browser Guard 0.10.7).** With strict data mode on, when a page sends a card number you did not type, such as a saved card or a payment token, the question now says so, and explains that Deny blocks it for 10 minutes on that tab. Chrome, Chromium and Brave update by themselves. **Firefox:** 0.10.7 is awaiting Mozilla's review, so Firefox keeps the signed 0.10.6 for now and gets 0.10.7 in a later update.
+
 ## 0.9.1-beta-45 — Fri Dec 04 2026
 
 **Web protection: Browser Guard in your browsers, plus threat lists for the whole machine.**
