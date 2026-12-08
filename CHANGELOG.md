@@ -2,6 +2,17 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-47 — Tue Dec 08 2026
+
+**Security review fixes.**
+
+- **Local sockets hardened.** A full review of MiniGuardian's local sockets fixed a path problem in AI memory storage, stopped one user from reading another user's AI memory, and capped connections and message sizes so a misbehaving program cannot exhaust the daemon.
+- **"Run governed" no longer runs the AI as root.** Moving an already-running AI under MiniGuardian started it with root rights; it now runs as you, and mg-cli refuses to start any AI as root.
+- **AI tool results stay with their session.** One governed AI can no longer read another session's command output.
+- **Network listeners tightened.** The optional transparent proxy listens only on this machine, and fleet connections time out if they stall.
+- **Browser Guard 0.10.8.** "Allow this site" is accepted only from the extension's own question page. Chrome, Chromium and Brave update by themselves; Firefox gets it with this package (signed by Mozilla).
+- **`sudo mg-explain` shows AI session decisions.** Approvals, queued actions and denials made inside a governed AI session now appear in the digest.
+
 ## 0.9.1-beta-46.5 — Mon Dec 07 2026
 
 **Firefox gets the clearer card question.**
