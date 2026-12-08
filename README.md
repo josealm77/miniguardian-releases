@@ -270,4 +270,4 @@ MiniGuardian is built with open-source components, which keep their own
 licences. Their notices and licence texts ship in every package
 (`/usr/share/doc/miniguard/THIRD_PARTY_NOTICES.md` and `licenses/`).
 
-Contact: JayceAutomataResearch@proton.me · [www.jayceautomata.com](https://www.jayceautomata.com)
+Contact: josealmendarez@jayceautomata.com · [www.jayceautomata.com](https://www.jayceautomata.com)
