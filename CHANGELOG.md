@@ -2,6 +2,12 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-46.5 — Mon Dec 07 2026
+
+**Firefox gets the clearer card question.**
+
+- **Browser Guard 0.10.7 for Firefox.** Mozilla has approved it. Firefox now gets the same clearer card question Chrome, Chromium and Brave got in beta-46: with strict data mode on, when a page sends a card number you did not type, the question says so and explains that Deny blocks it for 10 minutes on that tab. Nothing else changes.
+
 ## 0.9.1-beta-46 — Mon Dec 07 2026
 
 **Safer installs, a watchdog, and a clearer card question.**
