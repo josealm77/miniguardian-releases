@@ -358,7 +358,7 @@ with `run_command`.
 |------|-------------|------------|
 | `network_fetch` | Fetch a URL over HTTP(S), bounded response | `url` (required), `max_bytes` (optional, default 8192, hard cap 1 MiB) |
 | `web_search` | Search the web (DuckDuckGo lite fallback; configure `MINIGUARD_SEARCH_API` for structured results) | `query` (required), `count` (optional, default 5) |
-| `browser_visit` | Fetch a rendered page (Chromium headless, fallback to curl) | `url` (required), `max_bytes` (optional, default 200 KB) |
+| `browser_visit` | Fetch a page's HTML (not rendered; JavaScript does not run). Redirects only to other web addresses, never this computer or the LAN | `url` (required), `max_bytes` (optional, default 200 KB) |
 | `rss_fetch` | Fetch an RSS/Atom feed | `url` (required), `count` (optional, default 10) |
 | `git_push` | Push the current branch to its upstream | `path` (required), `remote` (optional, default `origin`), `branch` (optional) |
 | `send_email` | Send a plain-text email via sendmail/msmtp if configured | `to` (required), `subject` (required), `body` (required), `from` (optional) |

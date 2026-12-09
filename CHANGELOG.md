@@ -2,6 +2,21 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-48 — Wed Dec 09 2026
+
+**Security review fixes, part 2. If you installed beta-43 to beta-47, please upgrade: those installs were not sealed.**
+
+- **Sealing works again for package installs.** Since beta-43 the package's seal step failed, so MiniGuardian ran without its tamper protection (protection itself kept working). Upgrading to beta-48 seals your machine automatically.
+- **Downloads folder fixed.** A link placed in Downloads could make MiniGuardian change files elsewhere with root rights. It no longer follows links.
+- **Governed AIs are kept out of other programs' sockets.** They can no longer reach things like `systemd-run --user`, tmux, Docker or ssh agents to slip outside their limits.
+- **A governed Claude can't be redirected.** Settings an AI writes for itself can no longer send Claude's traffic or sign-in elsewhere next time it starts.
+- **Safer web tools.** Fetch tools accept only web addresses, never reach this computer or your home network through redirects, and fetches aimed at your network show a red approval. The page tool no longer runs a browser with its safety sandbox off.
+- **Leak guard checks more.** Emails, fetched addresses and searches are checked for passwords and keys, not just git pushes.
+- **Threat lists can't block what you need.** Feed entries for your own network, package servers, GitHub or the AI tools' own services are ignored.
+- **Fewer false alarms.** No more "hidden program" alert during a seal, no alarm for Rust's own build paths, and no "freeze attack" after waking from sleep.
+- **Faster checks.** A slowdown in attack memory that cost about 50 ms every few seconds is gone.
+- **Clearer pop-up.** The "AUTHORITY REQUIRED" box always shows how to close it (Space).
+
 ## 0.9.1-beta-47 — Tue Dec 08 2026
 
 **Security review fixes.**
