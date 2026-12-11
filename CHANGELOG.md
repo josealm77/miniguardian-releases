@@ -2,6 +2,16 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-49 — Fri Dec 11 2026
+
+**Browser Guard 0.10.9: quieter, and you decide what it always blocks.**
+
+- **No more pop-up tabs when Browser Guard stops your data.** When a page tries to send a card number, ID number, code or wallet phrase you typed to another site, a small notice appears in the page's bottom-right corner instead of a new tab. Several stops on one page share one notice.
+- **Questions wait in a sidebar.** Sends that need your answer wait in the MiniGuardian sidebar (Alt+Shift+M, or the shield button) with Allow and Deny. No answer in 2 minutes still means nothing is sent. The sidebar also lists what was stopped in the last 24 hours.
+- **Always block, trusted payments, Block automatically.** Block a site for good with one click. Card numbers to payment companies (Stripe, PayPal, Square, Shopify and others, plus any you add) go through without asking. Turn on Block automatically to stop every questionable send without being asked.
+- **Chrome, Chromium and Brave** update by themselves. **Firefox:** the package carries the signed 0.10.9; if the shield's menu has no "Open sidebar" button, Firefox is still on an older Browser Guard. Install `/usr/share/miniguard/browser-guard.xpi` once from Firefox's add-ons page.
+- **Smaller continuity records.** Small records are no longer stored bigger than they are.
+
 ## 0.9.1-beta-48 — Wed Dec 09 2026
 
 **Security review fixes, part 2. If you installed beta-43 to beta-47, please upgrade: those installs were not sealed.**
