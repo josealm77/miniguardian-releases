@@ -2,6 +2,12 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-50.1 — Mon Dec 14 2026
+
+**Fix for opencode users on beta-50. Please upgrade, then run `mg-opencode-firewall-install` and restart opencode.**
+
+- **opencode protection works again.** Beta-50 left out a file that MiniGuardian's opencode firewall and project compass need, so opencode could not load them and its content checks were off. The package and `mg-opencode-firewall-install` now include it, and the package build checks that every file these plugins load is shipped.
+
 ## 0.9.1-beta-50 — Mon Dec 14 2026
 
 **Protection for every AI editor, a page scanner, and Browser Guard 0.11.0.**
