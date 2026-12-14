@@ -134,24 +134,11 @@ boundary stays Landlock).
 
 ---
 
-### 5. neural-inference — Governed Neural Inference
+### 5. neural-inference — archived
 
-**Type:** Rust binary
-**Protocol:** `{"v":1,"op":"generate","model_path":"...","prompt":"...","max_tokens":2048}` → response JSON
-
-**Purpose:** Sandboxed plugin that loads GGUF-format transformer models and
-runs text generation. Part of the state-driven intelligence architecture —
-every cognitive function is a governed, hash-pinned, capability-brokered plugin.
-
-**Output:**
-- `response` — generated text
-- `tokens_used` — token count
-- `tool_requests` — any extracted tool calls
-- `source_hash_hex` — source integrity hash
-- `license` — "demo" (advisory)
-
-**Key behavior:** Advisory-only. No filesystem write, no network, no
-authority tokens. The substrate decides what to relay.
+Archived 2026-12-13 to `archive/plugins/neural-inference/` (never shipped; its
+model code was a placeholder). Local models reach MiniGuardian through
+`mg-llm-agent`, the governed connector to a local engine.
 
 ---
 
@@ -234,8 +221,9 @@ Shipped in `plugins/opencode/plugins/`, loaded by opencode alongside `miniguard-
 In the source tree (not in the packages, except the browser guard),
 `integrations/` holds editor/browser integrations that are not daemon plugins:
 `browser-guard` (governed browser webextension enforcing `[browser_guard]`),
-`jar-shield` (standalone browser extension), `vscode` and `zed` (mg-chat-bridge examples),
-`devin-cli` / `devin-desktop`, and the `mg-chat-hook` user-level chat hook.
+`jar-shield` (standalone browser extension), `vscode` (mg-chat-bridge example),
+and the `mg-chat-hook` user-level chat hook. Editors are protected with
+`mg-cli hooks install`.
 
 ## Common Patterns
 

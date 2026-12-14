@@ -235,6 +235,6 @@ The full index is [`docs/README.md`](README.md).
 
 ## License
 
-Proprietary, under the Jayce Automata Research Source License v1.1
+Proprietary, under the Jayce Automata Research Source License v1.2
 (`LICENSE`). Third-party components keep their own licences; see
 `THIRD_PARTY_NOTICES.md` (installed in `/usr/share/doc/miniguard/`).

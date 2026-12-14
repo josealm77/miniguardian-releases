@@ -6,8 +6,8 @@
 > (file) that implements each one. Companion to the internal
 > design documents (operator notes, security assessment, workspace envelope
 > specification, self-learning architecture; not published).
-> Proprietary — Jayce Automata Research Source License v1.1. View/study/run for
-> personal evaluation; official packages may be shipped unmodified as a
+> Proprietary — Jayce Automata Research Source License v1.2. Source code to
+> partners and government entities on request only; run for personal evaluation; official packages may be shipped unmodified as a
 > dependency (see `LICENSE`); no modification or derivatives.
 
 ---

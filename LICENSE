@@ -1,6 +1,7 @@
-# Jayce Automata Research Source License v1.1
+# Jayce Automata Research Source License v1.2
 
-Effective for releases from 0.9.1-beta-29 onward. Earlier releases remain under v1.0.
+Effective for releases from 0.9.1-beta-50 onward. Releases 0.9.1-beta-29
+through 0.9.1-beta-49 remain under v1.1; earlier releases remain under v1.0.
 
 Copyright (c) 2026 Jose Almendarez / Jayce Automata Research
 All rights reserved.
@@ -13,15 +14,52 @@ miniguard-status, trust_core, trust_terminal, jvc_compressor, jayce_kernel,
 cosmic_map, apodeixis, astraxis) — plus documentation, scripts, artifacts,
 and all associated files in this repository.
 
+"Source Code" means the human-readable form of the Software, including its
+source files, build scripts, and internal documentation. Official Packages
+are not Source Code.
+
+"Government Entity" means a national, state, regional, tribal, or local
+government, or an agency or department of one, to which Jayce Automata
+Research may lawfully provide the Software under the laws of the United States.
+
 "Jayce Automata Research" means Jose Almendarez and the Jayce Automata Research project.
 
 "Commercial Use" means any use of the Software, in whole or in part, for
 direct or indirect commercial advantage or monetary compensation.
 
-"Weaponization" means any use of the Software, in whole or in part, to design,
-develop, test, deploy, or support offensive weapons, autonomous attack systems,
-surveillance infrastructure used to harm individuals, or any system intended to
-cause physical, digital, or psychological harm to persons.
+"Weaponization" means using the Software, in whole or in part, as part of, or
+to design, develop, test, or operate, any of the following:
+  (i) a weapon or weapon system, including any munition, warhead, or means of
+      delivering one;
+  (ii) the selection, tracking, or engagement of targets for the use of force;
+  (iii) an autonomous or remotely directed system for attacking people,
+      property, or computer systems;
+  (iv) offensive cyber operations, meaning operations intended to disrupt,
+      deny, degrade, destroy, or gain unauthorized access to computer systems,
+      networks, or data that are not part of the environment being protected;
+  (v) surveillance of individuals intended or used to harm, persecute, or
+      unlawfully target them.
+
+"Protective Use" means using the Software to protect, monitor, harden, test,
+recover, or audit computer systems, networks, devices, and data, whoever owns
+or operates them, including without limitation government, military,
+defense-industry, energy, water, health-care, financial, and
+emergency-management systems. Protective Use includes the Software's own
+detection, deception, containment, recovery, and response features acting
+within the protected environment, and security testing of systems the tester
+owns or is authorized in writing to test. Protective Use is never
+Weaponization. Protective Use in a Restricted Deployment additionally needs
+the agreement described in "RESTRICTED DEPLOYMENTS AND GOVERNMENT USE".
+
+"Restricted Deployment" means installing or running the Software:
+  (a) on or as part of a military vehicle, aircraft, vessel, robot, drone, or
+      other military or weapons-capable platform; or
+  (b) in the control systems of critical infrastructure, meaning industrial
+      control, SCADA, and safety systems that operate physical processes,
+      including energy generation, transmission and distribution, water,
+      nuclear facilities, and transportation control.
+Ordinary computers and networks of the same organizations (for example office,
+engineering, and laboratory machines) are not Restricted Deployments.
 
 "Official Package" means a release package or binary of the Software exactly as
 published and signed by Jayce Automata Research (for example
@@ -49,7 +87,8 @@ GRANT OF RIGHTS
 Subject to the terms and conditions of this License, Jayce Automata Research grants you
 a limited, non-exclusive, non-transferable, revocable right to:
 
-  1. View and study the Software for personal learning and research.
+  1. If you have received Source Code under "SOURCE CODE ACCESS", view and
+     study it for the purposes stated in that section.
   2. Run the Software in a personal development or evaluation environment.
   3. Distribute Official Packages as a dependency of a Dependent Program, as
      set out in "DEPENDENCY DISTRIBUTION" below.
@@ -118,11 +157,10 @@ All exercise of rights granted above must comply with all of the following:
      make publicly available the Software or any derivative work without prior
      written permission from Jayce Automata Research.
 
-  d. NO WEAPONIZATION. Weaponization of the Software is strictly and
-     unconditionally prohibited. This prohibition is non-waivable and cannot
-     be overridden by any commercial license, agreement, or permission from
-     Jayce Automata Research. No party has authority to grant permission for
-     Weaponization under any circumstance.
+  d. NO WEAPONIZATION. Weaponization of the Software is prohibited. No
+     commercial license, agreement, or permission from Jayce Automata Research
+     can authorize Weaponization, and any term that claims to is void. This
+     condition does not limit Protective Use.
 
   e. GATE INTEGRITY. Any public claim of gate scores, security scores,
      determinism scores, certification readiness, or promotion status derived
@@ -135,6 +173,53 @@ All exercise of rights granted above must comply with all of the following:
      fail-closed promotion policy, the capability gate model, the weaponization
      prohibition, or the constitutional invariant constraints documented in the
      Software.
+
+SOURCE CODE ACCESS
+
+  1. The Source Code is not published. Jayce Automata Research publishes the
+     Software only as Official Packages and public documentation.
+  2. The Source Code is available only to Development Beta Partners and to
+     Government Entities, upon written request, at the discretion of Jayce
+     Automata Research, and under a written agreement that may include
+     confidentiality and security terms.
+  3. Source Code received under this section may be used only for the purposes
+     and by the people that agreement names. You may not publish it or share
+     it with anyone else, and condition (c) applies to it in full.
+
+RESTRICTED DEPLOYMENTS AND GOVERNMENT USE
+
+  1. Restricted Deployments are not licensed under this License. They are
+     permitted only under a separate written agreement with Jayce Automata
+     Research for a build that Jayce Automata Research designs or approves for
+     that deployment.
+  2. A written agreement with Jayce Automata Research may grant a government
+     or other party the rights it requires (for example, rights in software
+     developed under a federally funded award), including rights to use,
+     modify, and have the Software used on its behalf, within the limits of
+     condition (d).
+  3. Protective Use by a government, military, or defense-industry
+     organization on systems that are not Restricted Deployments is permitted
+     under this License on the same terms as any other user, including
+     condition (b).
+
+EXPORT CONTROLS AND SANCTIONS
+
+  1. The Software, the Source Code, and Official Packages are subject to the
+     export control and economic sanctions laws of the United States,
+     including the Export Administration Regulations and the sanctions
+     administered by the Office of Foreign Assets Control.
+  2. You may not use, download, export, re-export, or transfer them, directly
+     or through a Dependent Program: (a) to or in any country or region under
+     comprehensive United States sanctions or embargo; (b) to any person or
+     organization on a United States restricted-party list, such as the
+     Specially Designated Nationals List, the Entity List, or the Denied
+     Persons List, or owned or controlled by one; or (c) for any end use that
+     United States law prohibits.
+  3. Jayce Automata Research provides Source Code, Restricted Deployment
+     builds, and agreements only where United States law permits, and may
+     refuse, suspend, or end any of them to comply with that law.
+  4. By using the Software you confirm that you are not located in such a
+     country or region and are not such a person or organization.
 
 RESERVATION OF RIGHTS
 

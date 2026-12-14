@@ -2,7 +2,18 @@
 
 All notable user-facing changes by beta release.
 
-## 0.9.1-beta-49 — Fri Dec 11 2026
+## 0.9.1-beta-50 — Mon Dec 14 2026
+
+**Protection for every AI editor, a page scanner, and Browser Guard 0.11.0.**
+
+- **Any AI editor is protected.** Run `mg-cli hooks install` and Claude Code, Gemini CLI, Antigravity and opencode get the same checks: web content they fetch is scanned for poisoning and hidden instructions, a password or key in a tool's output gets a warning, and the AI gets its task list back after its conversation is compacted. Editors not started through `mg-cli` ask you only about red-tier actions (pop-up or the TUI, 25 seconds, then refused). `mg-cli hooks remove` takes MiniGuardian's entries out again.
+- **Fix: an AI could approve its own request.** An AI running in an editor outside `mg-cli` could approve pending actions. The approval socket now refuses any caller running under an AI tool.
+- **Page scanner.** Pages an AI reads through MiniGuardian are checked for hidden instructions aimed at the AI (invisible or off-screen text, comments, hidden characters, base64) and for malicious scripts such as card skimmers and keyloggers. The AI still sees the page, with hidden parts marked as untrusted, and for 15 minutes approval cards name the page.
+- **Browser Guard 0.11.0.** Scans the page you are on the same way: high findings show on the corner card, everything is in the sidebar history. Report only. Emails opened in Gmail, Outlook web and similar apps are scanned when you open them.
+- **Auto fetch.** A timed switch for AI web reads (`i` on the TUI approvals page; 30 minutes, up to 60). The first visit to a site still asks; after you approve it, that AI can read that site without a click while the switch is on. Any leak, a high page-scan finding or too many fetches turns it off.
+- **Team chat tools.** AI teammates in governed sessions can send and read team chat as themselves.
+- **License v1.2.** Protecting any system is allowed, including government and defense computers. Weapons, targeting, attack systems and offensive cyber operations are never allowed. Military platforms and critical-infrastructure control systems need a separate agreement. Source code goes to partners and government entities on request only, within US export and sanctions law.
+
 
 **Browser Guard 0.10.9: quieter, and you decide what it always blocks.**
 

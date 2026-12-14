@@ -112,7 +112,7 @@ This repository holds the **signed beta packages** (under
 and Jayce kernel source code is private; reviewers and partners can ask for
 access.
 
-## Install the beta (0.9.1-beta-49)
+## Install the beta (0.9.1-beta-50)
 
 Copy and paste the block for your distro. It downloads the package, the
 checksums, the signature and the public key, verifies them, and installs only
@@ -120,25 +120,25 @@ if everything checks out.
 
 **Ubuntu, Pop!_OS, Debian**
 ```bash
-mkdir -p ~/miniguard-0.9.1-beta-49 && cd ~/miniguard-0.9.1-beta-49
-for f in miniguard_0.9.1-beta-49_amd64.deb SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
-  wget -q https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-49/$f
+mkdir -p ~/miniguard-0.9.1-beta-50 && cd ~/miniguard-0.9.1-beta-50
+for f in miniguard_0.9.1-beta-50_amd64.deb SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
+  wget -q https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-50/$f
 done
 gpg --import JAYCE_RELEASE.asc
 gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing \
-  && sudo apt install ./miniguard_0.9.1-beta-49_amd64.deb
+  && sudo apt install ./miniguard_0.9.1-beta-50_amd64.deb
 ```
 
 <!-- fedora-install-start -->
 **Fedora, RHEL, AlmaLinux, Rocky**
 ```bash
-mkdir -p ~/miniguard-0.9.1-beta-49 && cd ~/miniguard-0.9.1-beta-49
-for f in miniguard-0.9.1-49.x86_64.rpm SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
-  curl -fsSLO https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-49/$f
+mkdir -p ~/miniguard-0.9.1-beta-50 && cd ~/miniguard-0.9.1-beta-50
+for f in miniguard-0.9.1-50.x86_64.rpm SHA256SUMS SHA256SUMS.asc JAYCE_RELEASE.asc; do
+  curl -fsSLO https://github.com/josealm77/miniguardian-releases/releases/download/v0.9.1-beta-50/$f
 done
 gpg --import JAYCE_RELEASE.asc
 gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing \
-  && sudo dnf install ./miniguard-0.9.1-49.x86_64.rpm
+  && sudo dnf install ./miniguard-0.9.1-50.x86_64.rpm
 ```
 <!-- fedora-install-end -->
 
@@ -246,15 +246,18 @@ sudo systemctl daemon-reload
 
 ## Use policy
 
-MiniGuardian and the Jayce kernel are for **civilian protection**: people,
-homes, businesses, and critical infrastructure such as water, power, health
-care and industrial control. They will never be licensed for weapons or
-military use. The license makes this non-waivable, and the kernel's Shim ABI
-refuses military and weapons use classes by design.
+MiniGuardian and the Jayce kernel are for **protection**: people, homes,
+businesses, and the computers of any organization, including government,
+defense, and critical-infrastructure operators such as water, power and
+health care. They will never be licensed for weapons, targeting, attack
+systems, or offensive cyber operations, and no agreement can change that.
+Running them on military platforms or inside critical-infrastructure control
+systems needs a separate agreement and a build made for that use. The
+kernel's Shim ABI refuses military and weapons use classes by design.
 
 ## License
 
-Proprietary, under the Jayce Automata Research Source License v1.1 (see
+Proprietary, under the Jayce Automata Research Source License v1.2 (see
 [`LICENSE`](LICENSE)). In short:
 - **Run it** for personal use and evaluation.
 - **Ship the official signed packages, unmodified, with your program** or as a
@@ -265,6 +268,8 @@ Proprietary, under the Jayce Automata Research Source License v1.1 (see
 - **Changing MiniGuardian itself, or copying its code,** needs written
   permission.
 - **Weapons use is never permitted.**
+- **Source code** is not published. It is available to development partners
+  and government entities on written request only, within US export and sanctions law.
 
 MiniGuardian is built with open-source components, which keep their own
 licences. Their notices and licence texts ship in every package

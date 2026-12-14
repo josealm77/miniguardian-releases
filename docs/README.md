@@ -47,5 +47,5 @@ validator results, the 2026-09-19 claims audit) and archived documents are
 kept internally and are not published; reviewers can ask for them.
 
 ## Legal
-- [../LICENSE](../LICENSE) — Jayce Automata Research Source License v1.1 (proprietary; official packages may ship as a dependency, plugins are open for development).
+- [../LICENSE](../LICENSE) — Jayce Automata Research Source License v1.2 (proprietary; official packages may ship as a dependency, plugins are open for development).
 - [DEVBETA_PARTNER_LICENSE.md](DEVBETA_PARTNER_LICENSE.md) — dev-beta partner terms.
