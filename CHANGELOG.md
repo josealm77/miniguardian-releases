@@ -2,6 +2,14 @@
 
 All notable user-facing changes by beta release.
 
+## Unreleased (being tested)
+
+- **Chrome: sites behind Cloudflare's "Just a moment..." check load again.** Browser Guard's send checks made the check fail forever. On these check pages Browser Guard now steps aside and switches typing off instead (a real check never needs typing), and the page that loads next is fully protected. `mg-explain` lists each time it stepped aside.
+- **Browser Guard no longer breaks logins and checkouts that use a CAPTCHA.** Its script-injection check mistook the normal way Google reCAPTCHA, Cloudflare Turnstile and hCaptcha load for an attack, so some sign-in, password-reset and payment pages did nothing or showed an error.
+- **Chrome: payment buttons that hand off to PayPal and similar work again**, and a page no longer freezes when Browser Guard is switched off while it is open.
+- **See what Browser Guard blocked.** Blocked requests now show in the sidebar with the reason, and `mg-explain` lists them and points out blocks that look like mistakes. Only site names are kept, on your machine, never full addresses.
+- **Master Console (being tested, off by default).** Machines can pick up blocking rules signed by a console every 30 minutes, and can choose to share the attacker addresses they have seen (only addresses and attack types, nothing about the machine or its user). A machine checks its own seal before it connects; a changed MiniGuardian program means it sends nothing. Rules last at most 7 days and can never block GitHub, Cloudflare or private networks.
+
 ## 0.9.1-beta-50.1 — Mon Dec 14 2026
 
 **Fix for opencode users on beta-50. Please upgrade, then run `mg-opencode-firewall-install` and restart opencode.**
