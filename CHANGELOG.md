@@ -2,8 +2,21 @@
 
 All notable user-facing changes by beta release.
 
-## Unreleased (being tested)
+## 0.9.1-beta-51.5 — Sat Dec 19 2026
 
+**Fix for servers and desktops on beta-51. Please upgrade.**
+
+- **MiniGuardian could crash while checking a protected file.** Found on our live test server: when a protected file such as the SSH settings was briefly unreadable and then back, MiniGuardian stopped. It restarted by itself within seconds, but protection and the network connection dropped for a moment and recent attack counts were lost. Fixed; it affects every install.
+- **Protected files are no longer rewritten when nothing changed.** MiniGuardian's file restore wrote the SSH settings and the system crontab back over themselves, with the same content, in a way another program could catch half-written. It now leaves an unchanged file alone, and a real restore swaps the file in one step and keeps its permissions.
+
+## 0.9.1-beta-51 — Thu Dec 17 2026
+
+- **Server installs work.** Choose **server** in the installer and you get a working server out of the box (tested on a live public server). Before, the firewall could lock you out of SSH within a minute. SSH, web (80) and HTTPS (443) are let in after the rate limits, and the installer offers the address you are logged in from as the management address.
+- **Firewall blocks now take effect** (all installs). A blocked address was added after the rule that drops everything else, so it never matched. Blocks now go first and survive firewall rebuilds.
+- **Attackers are remembered under the right address** (all installs with the fast XDP filter). Addresses were read backwards, so an innocent address could be blocked instead. If you ran beta-50.x, you can release a wrong block with `sudo mg-op immunity release <ip>`.
+- **SSH password guessing is detected.** More than 10 SSH attempts from one address in a minute: one alert, and the address is blocked and remembered.
+- **Fewer false alarms on servers:** a root service answering on its own port is no longer flagged as suspicious outbound traffic (SSH sessions are still flagged; fixed in a coming beta).
+- **Files dropped in /tmp are quarantined again** by the download guard.
 - **Chrome: sites behind Cloudflare's "Just a moment..." check load again.** Browser Guard's send checks made the check fail forever. On these check pages Browser Guard now steps aside and switches typing off instead (a real check never needs typing), and the page that loads next is fully protected. `mg-explain` lists each time it stepped aside.
 - **Browser Guard no longer breaks logins and checkouts that use a CAPTCHA.** Its script-injection check mistook the normal way Google reCAPTCHA, Cloudflare Turnstile and hCaptcha load for an attack, so some sign-in, password-reset and payment pages did nothing or showed an error.
 - **Chrome: payment buttons that hand off to PayPal and similar work again**, and a page no longer freezes when Browser Guard is switched off while it is open.
