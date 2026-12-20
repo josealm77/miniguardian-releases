@@ -2,6 +2,14 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-51.6 — Sat Dec 19 2026
+
+**Fixes for servers. Desktops can upgrade too.**
+
+- **No more slow moment every 5 minutes.** MiniGuardian re-checks its kernel safety settings every 5 minutes and started a separate program for each one, about 33 at a time. On a small server that stalled its checks for over a second, and we think it led to one freeze on our live test server (the watchdog restarted MiniGuardian within seconds). It now reads the settings directly.
+- **Busy servers no longer hit a sandbox limit.** MiniGuardian tightens its own sandbox when the threat level rises. On a server under constant scanning it did that again at every change and ran into the system's limit, with a warning in the log. Protection was never weakened; it now tightens once per level.
+- **If MiniGuardian ever freezes, it says where.** The watchdog that restarts a frozen MiniGuardian now also records what each part of it was waiting on, so the cause can be found. The watchdog is allowed to look at processes for this; it still cannot change them.
+
 ## 0.9.1-beta-51.5 — Sat Dec 19 2026
 
 **Fix for servers and desktops on beta-51. Please upgrade.**
