@@ -2,6 +2,18 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-52 — Thu Dec 24 2026
+
+**Easy server installs. Desktops can upgrade too.**
+
+- **Installing on a server keeps everyone's access.** Choose **server** and MiniGuardian keeps every port your server is using — web, mail, VPN, game servers, SSH on any port — instead of only SSH, 80 and 443. Ports only open to the server itself stay private. A few ports stay closed on purpose (telnet, remote desktop, VNC, Redis, MongoDB, memcached), and the installer says so. Added a service later? `sudo mg-setup --refresh-ports`.
+- **You can't lock yourself out.** After a server install you get 10 minutes to log in again over SSH and run `sudo mg-setup --confirm-access`. If you don't, MiniGuardian's firewall switches itself off again; everything else keeps protecting the server.
+- **People who log in regularly are never blocked as password guessers**, even a whole office behind one address. Everyone else is still blocked after 10 SSH attempts a minute.
+- **Shops: payment companies are never mistaken for malware "phoning home".** Stripe, PayPal, Square, Adyen, Mollie, Klarna, Razorpay, Mercado Pago, Alipay, WeChat Pay, Paystack, crypto processors such as Coinbase Commerce and BitPay, and more.
+- **New guide: [SERVER_INSTALL.md](docs/SERVER_INSTALL.md)**, including a note for game servers. Free during the beta; questions to josealmendarez@jayceautomata.com.
+- **Approval pop-ups no longer pile up** (COSMIC desktop): unanswered pop-ups now close after 5 minutes; the request stays in the approvals list.
+- **Page scan says how serious hidden AI text is:** informational, suspicious or dangerous, with the flagged text shown in the history (Browser Guard 0.11.2 and pages MiniGuardian checks for AI tools).
+
 ## 0.9.1-beta-51.6 — Sat Dec 19 2026
 
 **Fixes for servers. Desktops can upgrade too.**

@@ -16,6 +16,7 @@ verified in this beta is labelled where it is described.
 ## Using it
 | Document | What it covers |
 |---|---|
+| [SERVER_INSTALL.md](SERVER_INSTALL.md) | Installing on a server: keeps every port you use, access check with automatic undo, getting help |
 | [TUI_USER_GUIDE.md](TUI_USER_GUIDE.md) | `miniguard-status`: every page, panel, key and flag, including Tool Approvals |
 | [MINIGUARDIAN_ERROR_GUIDE.md](MINIGUARDIAN_ERROR_GUIDE.md) | Troubleshooting |
 | [SECURE_UPDATES_GUIDE.md](SECURE_UPDATES_GUIDE.md) | Signed over-the-air updates |
