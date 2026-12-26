@@ -45,6 +45,9 @@ It takes about 15 minutes. MiniGuardian is free while it is in beta.
    ([josealm77/miniguardian-releases](https://github.com/josealm77/miniguardian-releases))
    and copy the install block for your system. It downloads the package, checks
    its signature, and installs only if the check passes.
+   (Minimal server images often lack the signature checker; the block's first
+   line installs it. If you see `gpg: command not found`, run
+   `sudo apt install -y gnupg` and paste the block again.)
 2. When asked **What is this machine for?**, choose **server**.
 3. The address you are logged in from is offered as the **management address**:
    it always gets through, even during an attack. Press Enter to keep it.

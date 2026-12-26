@@ -2,6 +2,18 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-53 — Fri Dec 25 2026
+
+**Fewer false alarms, steadier servers.**
+
+- **Servers never block their own router or DNS servers.** If one was blocked before, `sudo mg-op immunity release <address>` now lifts it, and restarting MiniGuardian clears old leftovers.
+- **Internet scanners that are already blocked no longer push a server into high alert** every few minutes.
+- **The security scan works on servers:** it is no longer paused as if it were ransomware, and curl is now installed with MiniGuardian.
+- **No more scary alerts during system updates** when a program is replaced while it runs, or when the network comes up after a reboot.
+- **No more repeated warning about the rp_filter setting** on Pop!_OS and Ubuntu.
+- **The ransomware vault works on servers:** it protects /var/www and /srv when they exist, and says plainly which folders it looked for if none exist.
+- On minimal Debian servers the install block now installs the signature checker (gnupg) first.
+
 ## 0.9.1-beta-52 — Thu Dec 24 2026
 
 **Easy server installs. Desktops can upgrade too.**
