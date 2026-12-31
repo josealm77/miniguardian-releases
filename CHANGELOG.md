@@ -2,6 +2,18 @@
 
 All notable user-facing changes by beta release.
 
+## 0.9.1-beta-54 — Wed Dec 30 2026
+
+**Protection against two new Linux flaws, and no more freezing programs that only read files.**
+
+- **ConfusedTCP blocked.** A Linux flaw found this week lets anyone on the internet crash a computer or server with one forged network message, no login needed. MiniGuardian now drops those messages before Linux sees them, even before your distribution ships its fix.
+- **Dirty Wrap watched.** A second new flaw lets a local program secretly change system programs in memory to get administrator rights. MiniGuardian now checks those programs against the originals before they run. In this beta it only reports what it would block; blocking comes next.
+- **Programs that only read your files are never paused as ransomware.** Code editors, search tools, backup tools and AI tools reading many files in Desktop, Documents or Pictures could be paused. Now only real changes to files count. Real ransomware is still stopped, and your files are still restored.
+- **One "run governed?" message per program**, instead of a pile of them, and it closes by itself.
+- **Files quarantined from /tmp can be released again.**
+- **Servers no longer get browser add-ons and browser settings installed.**
+- Crash reports in `mg-explain` stay short and readable.
+
 ## 0.9.1-beta-53 — Fri Dec 25 2026
 
 **Fewer false alarms, steadier servers.**
